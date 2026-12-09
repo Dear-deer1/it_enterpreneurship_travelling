@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LANGS } from '../i18n';
-import { INTERESTS, personById, type InterestId } from '../data/people';
-import { useApp } from '../store';
+import { LANGS } from '@meetmates/core';
+import { INTERESTS, personById, type InterestId } from '@meetmates/core';
+import { useApp } from '@meetmates/core';
 import { Avatar, Button, Chip, Field, Icon, Page, Switch, TopBar, Segmented } from '../components/ui';
-import { fmtTime } from '../util';
+import { fmtTime } from '@meetmates/core';
 
 export function ProfilePage() {
   const { s, t, unreadNotifs, newRequests } = useApp(); const nav = useNavigate(); const u = s.user!;

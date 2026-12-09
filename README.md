@@ -2,20 +2,33 @@
 
 Find your travel bro in every country of the world. This repository holds the **frontend** of MeetMates, built from the Figma prototype MeetNates-Narxoz (mobile and web, in EN, RU and KK). There is no backend yet: all data is mock data kept in the browser (`localStorage`).
 
+## Layout of the repository
+
+Two separate apps share one logic package:
+
+```
+apps/mobile      Mobile app (bottom tab bar, one screen at a time). Open on a phone or a narrow window.
+apps/web         Desktop app (left rail, side panel over the map). Needs a window of 900 px or wider.
+packages/core    Shared code: state and mock backend (store), EN, RU, KK dictionaries, data, helpers.
+```
+
+Each app has its own `index.html`, Vite config, layout, styles (`reset.css`, `tokens.css`, `base.css`) and tests, so they can be built and deployed on their own.
+
 ## Run
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # type check and production build into dist/
-npm test           # behaviour tests (Vitest and Testing Library)
+npm run dev:mobile   # http://localhost:5173
+npm run dev:web      # http://localhost:5173 (stop the other one first or pass --port)
+npm run build        # builds both apps into apps/*/dist
+npm test             # behaviour tests for both apps
 ```
 
 Node 20 or newer. The map loads tiles from CARTO and OpenStreetMap, so it needs internet access.
 
 ## What works
 
-One responsive app: below 900 px it is the mobile layout with a bottom tab bar, above it the web layout with a left rail and a side panel over the map.
+Both apps have the same features. They differ in layout: the mobile app uses a bottom tab bar and full-screen pages, the web app a left rail and a side panel over the map.
 
 | Area | Screens and actions |
 | --- | --- |
@@ -30,21 +43,22 @@ One responsive app: below 900 px it is the mobile layout with a bottom tab bar, 
 
 Language and all state persist in `localStorage` under `meetmates.v1`.
 
-## Structure
+## Structure of an app
 
 ```
-src/
+apps/<mobile|web>/src/
+  components/    ui kit, navigation, map
+  pages/         Auth, Discover (map, filters, booking), Social (chat, requests, calendar), Account
+  styles/        reset.css, tokens.css (design tokens from Figma), base.css
+packages/core/src/
   i18n/          EN, RU, KK dictionaries (RU and KK must have every EN key)
   data/          mock people and cities
   store.tsx      app state (reducer), toasts, demo timers
-  components/    ui kit, navigation, map
-  pages/         Auth, Discover (map, filters, booking), Social (chat, requests, calendar), Account
-  styles/        tokens.css (design tokens from Figma) and base.css
 ```
 
 ## Design tokens
 
-`src/styles/tokens.css` mirrors the Figma variable collections `Color`, `Spacing`, `Radius` and `Semantic`. Components use the CSS variables, not raw values.
+`apps/*/src/styles/tokens.css` mirrors the Figma variable collections `Color`, `Spacing`, `Radius` and `Semantic`. Components use the CSS variables, not raw values.
 
 ## Known limits
 

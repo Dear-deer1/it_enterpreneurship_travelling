@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { avatarColor, initials, pinPosition } from '../util';
-import type { Person } from '../data/people';
-import { useApp } from '../store';
+import { avatarColor, initials, pinPosition } from '@meetmates/core';
+import type { Person } from '@meetmates/core';
+import { useApp } from '@meetmates/core';
 
 type Props = { people: Person[]; visible: boolean; onSelect: (id: string) => void; selectedId?: string };
 

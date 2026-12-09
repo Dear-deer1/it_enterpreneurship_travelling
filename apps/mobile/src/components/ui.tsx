@@ -1,7 +1,7 @@
 import { type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { avatarColor, initials } from '../util';
-import { useApp } from '../store';
+import { avatarColor, initials } from '@meetmates/core';
+import { useApp } from '@meetmates/core';
 
 const I = (d: string, extra?: ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} />{extra}</svg>

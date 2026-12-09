@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CITIES, INTERESTS, personById, type InterestId } from '../data/people';
-import { peopleVisible, useApp, type Format } from '../store';
-import { addDays, filterPeople, fmtDate, iso } from '../util';
+import { CITIES, INTERESTS, personById, type InterestId } from '@meetmates/core';
+import { peopleVisible, useApp, type Format } from '@meetmates/core';
+import { addDays, filterPeople, fmtDate, iso } from '@meetmates/core';
 import { Avatar, Button, Chip, Field, Icon, Page, Segmented, TopBar } from '../components/ui';
 
 export function useVisiblePeople() {

@@ -1,3 +1,4 @@
+@import './reset.css';
 @import './tokens.css';
 @import 'leaflet/dist/leaflet.css';
 
@@ -159,7 +160,7 @@ details.faq { border-bottom: 1px solid rgba(255,255,255,.12); padding: 14px 4px;
 .section-h { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 10px; font-size: 20px; font-weight: 600; }
 
 /* Desktop: side panel over the map */
-@media (min-width: 900px) {
+
   .page { left: 24px; top: 24px; bottom: 24px; right: auto; width: var(--panel-w); border-radius: 32px; background: rgba(255,255,255,.94); color: var(--text-primary-on-light); box-shadow: var(--glass-shadow); }
   .page--transparent { left: 0; top: 0; bottom: 0; width: auto; right: 0; border-radius: 0; background: transparent; box-shadow: none; color: inherit; }
   .page:not(.page--transparent) .page-sub, .page:not(.page--transparent) .conv__prev, .page:not(.page--transparent) .conv__meta { color: var(--text-secondary-on-light); }
@@ -188,8 +189,8 @@ details.faq { border-bottom: 1px solid rgba(255,255,255,.12); padding: 14px 4px;
   .sheet { left: auto; right: 24px; top: 100px; bottom: auto; width: 420px; border-radius: 32px; }
   .toasts { left: auto; right: 24px; top: auto; bottom: 24px; width: 380px; flex-direction: column-reverse; }
   .dock { position: absolute; z-index: 7; left: 24px; top: 50%; transform: translate(-0px, -50%); display: none; }
-}
-@media (min-width: 900px) {
+
+
   .shell--desk-with-rail .page { left: 108px; }
   .rail { position: absolute; z-index: 8; left: 24px; top: 24px; bottom: 24px; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0; border-radius: var(--radius-pill); }
   .rail .spacer { flex: 1; }
@@ -198,8 +199,10 @@ details.faq { border-bottom: 1px solid rgba(255,255,255,.12); padding: 14px 4px;
   .rail .dot { position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-orange); }
   .map-top { left: 124px; }
   .sheet { right: 24px; }
-}
-@media (max-width: 899px) { .rail { display: none; } }
+
+
 
 .map-warning { position: absolute; z-index: 1000; bottom: 110px; left: 16px; right: 16px; }
-@media (min-width: 900px) { .map-warning { left: 580px; right: 24px; bottom: 24px; } }
+ .map-warning { left: 580px; right: 24px; bottom: 24px; } 
+
+body { min-width: 900px; }

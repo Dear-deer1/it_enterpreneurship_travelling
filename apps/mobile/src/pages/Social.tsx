@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { personById } from '../data/people';
-import { useApp, type Request, type Meeting } from '../store';
-import { fmtDate, fmtTime, iso, sameDay } from '../util';
+import { personById } from '@meetmates/core';
+import { useApp, type Request, type Meeting } from '@meetmates/core';
+import { fmtDate, fmtTime, iso, sameDay } from '@meetmates/core';
 import { Avatar, Button, Chip, Icon, Page, TopBar } from '../components/ui';
 
 function when(ts: number, t: ReturnType<typeof useApp>['t']) {

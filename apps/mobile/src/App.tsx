@@ -1,19 +1,13 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { AppProvider, useApp } from './store';
+import { AppProvider, useApp } from '@meetmates/core';
 import { Toasts } from './components/ui';
-import { Rail, TabBar } from './components/Nav';
+import { TabBar } from './components/Nav';
 import { MapView } from './components/MapView';
 import { LanguagePage, LoginPage, OnboardingPage } from './pages/Auth';
 import { BookPage, FiltersPage, MapPage, useVisiblePeople } from './pages/Discover';
 import { CalendarPage, ChatPage, MessagesPage, RatePage, RequestsPage } from './pages/Social';
 import { EditProfilePage, FriendsPage, HelpPage, NotificationsPage, ProfilePage, SettingsPage, TermsPage } from './pages/Account';
-
-function useDesktop() {
-  const [d, setD] = useState(() => window.matchMedia('(min-width: 900px)').matches);
-  useEffect(() => { const m = window.matchMedia('(min-width: 900px)'); const f = () => setD(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
-  return d;
-}
 
 /** Sends the visitor to the right step: language, login, onboarding. */
 function Guard({ children }: { children: ReactNode }) {
@@ -25,16 +19,16 @@ function Guard({ children }: { children: ReactNode }) {
 }
 
 function Shell() {
-  const { pathname } = useLocation(); const nav = useNavigate(); const { s } = useApp(); const desktop = useDesktop();
+  const { pathname } = useLocation(); const nav = useNavigate(); const { s } = useApp();
   const people = useVisiblePeople();
   const authed = !!s.user?.onboarded && !!s.lang;
   const isMap = pathname.startsWith('/map');
-  const mapVisible = authed && (desktop || isMap);
+  const mapVisible = authed && isMap;
   const selected = pathname.startsWith('/map/') ? pathname.split('/')[2] : undefined;
   const onSelect = useCallback((id: string) => nav(`/map/${id}`), [nav]);
   const publicRoute = ['/', '/login', '/onboarding'].includes(pathname) || (!authed && ['/help', '/terms'].includes(pathname));
   return (
-    <div className={`shell${desktop && authed ? " shell--desk-with-rail" : ""}`}>
+    <div className="shell">
       {authed && <div className={`shell__map${mapVisible ? '' : ' shell__map--hidden'}`}><MapView people={people} visible={mapVisible} onSelect={onSelect} selectedId={selected} /></div>}
       <Routes>
         <Route path="/" element={<LanguagePage />} />
@@ -58,7 +52,7 @@ function Shell() {
         <Route path="/notifications" element={<Guard><NotificationsPage /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {!publicRoute && authed && (desktop ? <Rail /> : !pathname.startsWith('/chat/') && !pathname.startsWith('/book/') && !pathname.startsWith('/filters') && !pathname.startsWith('/calendar/rate') && !['/settings', '/edit-profile', '/help', '/terms'].includes(pathname) && <TabBar />)}
+      {!publicRoute && authed && (!pathname.startsWith('/chat/') && !pathname.startsWith('/book/') && !pathname.startsWith('/filters') && !pathname.startsWith('/calendar/rate') && !['/settings', '/edit-profile', '/help', '/terms'].includes(pathname) && <TabBar />)}
       <Toasts />
     </div>
   );

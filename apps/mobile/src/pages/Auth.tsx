@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LANGS, type Lang } from '../i18n';
-import { INTERESTS, type InterestId } from '../data/people';
-import { useApp } from '../store';
+import { LANGS, type Lang } from '@meetmates/core';
+import { INTERESTS, type InterestId } from '@meetmates/core';
+import { useApp } from '@meetmates/core';
 import { Button, Chip, Field, Icon, Avatar } from '../components/ui';
 
 export function LanguagePage() {
