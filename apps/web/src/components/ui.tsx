@@ -1,6 +1,6 @@
 import { type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { avatarColor, initials } from '@meetmates/core';
+import { avatarColor, initials, photoByName } from '@meetmates/core';
 import { useApp } from '@meetmates/core';
 
 const I = (d: string, extra?: ReactNode) => (
@@ -23,6 +23,7 @@ export const Icon = {
 };
 
 export function Avatar({ name, size = 48, photo, online }: { name: string; size?: number; photo?: string | null; online?: boolean }) {
+  photo = photo ?? photoByName(name);
   return (
     <span className={`avatar${online ? ' avatar--online' : ''}`} style={{ width: size, height: size, fontSize: size * 0.42, background: photo ? `center/cover url(${photo})` : avatarColor(name) }} aria-hidden="true">
       {photo ? '' : initials(name)}

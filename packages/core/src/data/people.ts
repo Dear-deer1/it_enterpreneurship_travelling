@@ -11,7 +11,7 @@ export type Person = {
   id: string; name: string; age: number; gender: 'f' | 'm'; role: 'local' | 'traveler';
   city: string; country: string; lat: number; lng: number;
   visiting?: { city: string; from: string; to: string };
-  rating: number; walks: number; ratings: number; interests: InterestId[]; bio: string; flag: string; online: boolean;
+  rating: number; walks: number; ratings: number; interests: InterestId[]; bio: string; flag: string; online: boolean; photo?: string;
 };
 
 /** Demo data. Names and cities follow the Figma prototype; this is mock content, not real people. */
@@ -38,3 +38,8 @@ export const CITIES: { name: string; lat: number; lng: number }[] = [
 ];
 
 export const personById = (id: string) => PEOPLE.find((p) => p.id === id);
+
+/** Photos exist for these people only (files in each app's public/photos). Relative URL works under HashRouter. */
+const PHOTOS = ['kiryukha', 'mila', 'sofi', 'steff', 'tatiana', 'anika', 'tomas', 'hana'];
+for (const p of PEOPLE) if (PHOTOS.includes(p.id)) p.photo = `photos/${p.id}.jpg`;
+export const photoByName = (name: string) => PEOPLE.find((p) => p.name === name)?.photo;

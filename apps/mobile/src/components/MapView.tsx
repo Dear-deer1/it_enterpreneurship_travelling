@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { avatarColor, initials, pinPosition } from '@meetmates/core';
+import { avatarColor, initials, photoByName, pinPosition } from '@meetmates/core';
 import type { Person } from '@meetmates/core';
 import { useApp } from '@meetmates/core';
 
@@ -31,7 +31,7 @@ export function MapView({ people, visible, onSelect, selectedId }: Props) {
   useEffect(() => {
     const g = layer.current; if (!g) return; g.clearLayers();
     people.forEach((p) => {
-      const icon = L.divIcon({ className: '', iconSize: [44, 44], html: `<div class="pin" style="background:${avatarColor(p.name)};${p.id === selectedId ? 'border-color:#c4ff0f;transform:scale(1.2)' : ''}">${initials(p.name)}</div>` });
+      const icon = L.divIcon({ className: '', iconSize: [44, 44], html: `<div class="pin" style="background:${photoByName(p.name) ? `center/cover url(${photoByName(p.name)})` : avatarColor(p.name)};${p.id === selectedId ? 'border-color:#c4ff0f;transform:scale(1.2)' : ''}">${photoByName(p.name) ? '' : initials(p.name)}</div>` });
       L.marker(pinPosition(p), { icon, title: p.name, keyboard: true }).on('click', () => onSelect(p.id)).addTo(g);
     });
   }, [people, selectedId, onSelect]);
