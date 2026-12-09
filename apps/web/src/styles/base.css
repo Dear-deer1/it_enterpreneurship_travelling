@@ -216,3 +216,7 @@ body { min-width: 900px; }
 .field + .btn { margin-top: 8px; }
 .topbar + .page__scroll, .topbar + .field, .topbar + form { margin-top: 8px; }
 .topbar { padding-bottom: 14px; }
+/* Alignment fixes: buttons inherit text-align from the reset, so centre the button-like controls explicitly. */
+.btn, .seg button, .chip, .icon-btn, .cal__day, .rail button, .stars button { text-align: center; }
+.cal__day { display: grid; place-items: center; aspect-ratio: 1; height: auto; width: 40px; justify-self: center; }
+.seg button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
