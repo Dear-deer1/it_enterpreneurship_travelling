@@ -209,3 +209,10 @@ body { min-width: 900px; }
 .char-count { text-align: right; font-size: 13px; color: var(--text-secondary-on-dark); margin: 6px 4px 0; }
 .meet__comment { margin: 8px 0 0; font-size: 14px; color: var(--text-secondary-on-dark); overflow-wrap: anywhere; }
 .page__scroll, .chat, .sheet, .modal { min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.list__row svg, .btn svg { width: 20px; height: 20px; flex: none; }
+.list__row > span:first-child { flex: 1; text-align: left; }
+/* Consistent vertical rhythm */
+.chips + .field, .chips + .section-h { margin-top: 20px; }
+.field + .btn { margin-top: 8px; }
+.topbar + .page__scroll, .topbar + .field, .topbar + form { margin-top: 8px; }
+.topbar { padding-bottom: 14px; }

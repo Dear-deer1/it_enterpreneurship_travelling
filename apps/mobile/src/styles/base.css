@@ -5,6 +5,14 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--bg-base); color: var(--text-primary-on-dark); font-family: var(--font-ui); font-weight: 500; font-size: var(--fs-body); overflow: hidden; }
+
+/* Phone frame: on a wide screen the mobile app stays phone-sized and centred. */
+#root { position: relative; width: 100%; max-width: 430px; margin: 0 auto; }
+@media (min-width: 500px) {
+  html { background: radial-gradient(ellipse at 50% 0%, #25103f 0%, #050505 70%); }
+  body { display: grid; place-items: center; }
+  #root { height: min(100dvh - 32px, 900px); border-radius: 44px; overflow: hidden; border: 8px solid #1c1c1e; box-shadow: 0 0 0 1px #3a3a3c, 0 30px 80px rgba(0,0,0,.6); transform: translateZ(0); }
+}
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 input, textarea, select { font: inherit; color: inherit; }
 h1, h2, h3, p { margin: 0; }
@@ -169,3 +177,15 @@ details.faq { border-bottom: 1px solid rgba(255,255,255,.12); padding: 14px 4px;
 .char-count { text-align: right; font-size: 13px; color: var(--text-secondary-on-dark); margin: 6px 4px 0; }
 .meet__comment { margin: 8px 0 0; font-size: 14px; color: var(--text-secondary-on-dark); overflow-wrap: anywhere; }
 .page__scroll, .chat, .sheet, .modal { min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* Alignment fixes: buttons inherit text-align from the reset, so centre the button-like controls explicitly. */
+.btn, .seg button, .chip, .icon-btn, .cal__day, .tabbar button, .stars button { text-align: center; }
+.cal__day { display: grid; place-items: center; aspect-ratio: 1; height: auto; width: 40px; justify-self: center; }
+.seg button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+.list__row svg, .btn svg { width: 20px; height: 20px; flex: none; }
+.list__row > span:first-child { flex: 1; text-align: left; }
+/* Consistent vertical rhythm */
+.chips + .field, .chips + .section-h { margin-top: 20px; }
+.field + .btn { margin-top: 8px; }
+.topbar + .page__scroll, .topbar + .field, .topbar + form { margin-top: 8px; }
+.topbar { padding-bottom: 14px; }

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LANGS, type Lang } from '@meetmates/core';
 import { INTERESTS, type InterestId } from '@meetmates/core';
-import { useApp } from '@meetmates/core';
+import { useApp, GlobeHero, CobeBackground } from '@meetmates/core';
 import { Button, Chip, Field, Icon, Avatar } from '../components/ui';
 
 export function LanguagePage() {
@@ -10,7 +10,8 @@ export function LanguagePage() {
   const [sel, setSel] = useState<Lang>(lang);
   return (
     <main className="page">
-      <div className="hero">
+      <div className="globe-bg"><CobeBackground /><div className="globe-fade" /></div>
+      <div className="hero globe-front">
         <div className="logo">MeetMates</div>
         <h1 style={{ fontSize: 24 }}>{t('chooseLanguage')}</h1>
         <div style={{ width: '100%', maxWidth: 360, display: 'grid', gap: 10 }}>
@@ -35,7 +36,8 @@ export function LoginPage() {
   const social = () => { toast(t('demoSignIn')); enter('demo@meetmates.app'); };
   return (
     <main className="page">
-      <div className="page__scroll page__scroll--nobar" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8 }}>
+      <div className="globe-bg"><GlobeHero /><div className="globe-fade" /></div>
+      <div className="page__scroll page__scroll--nobar globe-front" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: 8 }}>
         <div className="logo" style={{ textAlign: 'center', marginBottom: 4 }}>MeetMates</div>
         <p className="page-sub" style={{ textAlign: 'center' }}>{t('tagline')}</p>
         <form onSubmit={submit} noValidate style={{ maxWidth: 380, width: '100%', margin: '0 auto' }}>

@@ -17,7 +17,7 @@ export function MapView({ people, visible, onSelect, selectedId }: Props) {
   useEffect(() => {
     if (!el.current || map.current) return;
     const m = L.map(el.current, { center: [45, 40], zoom: 3, minZoom: 2, zoomControl: false, worldCopyJump: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap, © CARTO', maxZoom: 18 })
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19 })
       .on('tileerror', () => setTileErr(true)).on('tileload', () => setTileErr(false)).addTo(m);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
     layer.current = L.layerGroup().addTo(m); map.current = m;

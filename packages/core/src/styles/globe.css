@@ -1,0 +1,8 @@
+/* Globe backgrounds. The host page stacks its content above with z-index. */
+.globe-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.globe-bg > * { pointer-events: auto; }
+.globe-hero { position: absolute; left: 50%; top: -2%; width: 120%; max-width: 760px; aspect-ratio: 1; transform: translateX(-50%); opacity: .95; }
+.globe-hero canvas { display: block; }
+.globe-cobe { position: absolute; left: 50%; top: 36%; width: min(115%, 640px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: .9; touch-action: pan-y; }
+.globe-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.55) 45%, #0a0a0a 78%); pointer-events: none; }
+.globe-front { position: relative; z-index: 1; }

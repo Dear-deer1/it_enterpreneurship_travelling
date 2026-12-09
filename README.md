@@ -68,6 +68,12 @@ packages/core/src/
 - Meeting review: stars, chips and a free-text comment (up to 300 characters). The comment is stored with the meeting and shown in the meeting list after rating.
 - Scrolling: every page, sheet and chat scrolls vertically inside its own container, so nothing is cut off on short screens.
 
+## Globes, phone frame, map tiles
+
+- Login screen: 3D globe (globe.gl, three.js) with night texture, city pins and arcs between travellers and locals. Loaded on demand, so the first screens stay light. Language screen: light dotted globe (cobe), draggable. Both need WebGL and quietly disappear without it. Texture: `apps/*/public/globe/earth-night.jpg` (from the three-globe package).
+- The mobile app stays phone-sized and centred on wide screens (under 500 px wide it fills the screen).
+- Map tiles come from OpenStreetMap (the CARTO raster tiles now show an API-key watermark).
+
 ## GitHub Pages
 
 Workflow `.github/workflows/pages.yml` builds both apps on every push to `main` and publishes them to `/mobile/` and `/web/` (with a small landing page at the root). One-time setup: repository Settings, Pages, Source: GitHub Actions. The photo packer is at `/web/#/photos` and `/mobile/#/photos`.
