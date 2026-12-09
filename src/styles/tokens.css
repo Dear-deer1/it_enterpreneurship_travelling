@@ -1,0 +1,58 @@
+/* Design tokens. Source of truth: Figma file MeetNates-Narxoz, variable collections Color, Spacing, Radius, Semantic. */
+:root {
+  /* Color */
+  --bg-base: #090909;
+  --bg-purple-dark: #2a1644;
+  --bg-toast: #2b2147;
+  --bg-light: #f3f3f3;
+  --bg-white: #ffffff;
+  --bg-chip-light: #f2f2f2;
+  --border-chip-light: #d1d1d1;
+  --text-primary-on-dark: #ffffff;
+  --text-primary-on-light: #161616;
+  --text-secondary-on-dark: #a1a1a1;
+  --text-secondary-on-light: #666666;
+  --text-on-purple-disabled: #c7b2f7;
+  --accent-lime: #c4ff0f;
+  --accent-blue: #3b57e6;
+  --accent-blue-system: #2672ff;
+  --accent-purple: #6b4e91;
+  --accent-lavender: #c4c3ff;
+  --accent-orange: #ff7f57;
+  --status-online: #51ff00;
+  --status-danger: #ff383c;
+
+  /* Semantic aliases (Figma collection "Semantic") */
+  --surface-card-mobile: var(--bg-purple-dark);
+  --surface-card-web: var(--bg-white);
+  --surface-chip-web: var(--bg-chip-light);
+  --border-chip-web: var(--border-chip-light);
+  --border-chip-mobile: var(--accent-purple);
+  --action-primary: var(--accent-lime);
+  --action-on-primary: var(--text-primary-on-light);
+  --badge-unread: var(--accent-blue-system);
+  --badge-new: var(--accent-lime);
+  --feedback-danger: var(--status-danger);
+
+  /* Spacing */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-20: 20px; --space-24: 24px; --space-32: 32px;
+
+  /* Radius */
+  --radius-s: 12px; --radius-m: 16px; --radius-l: 20px; --radius-xl: 24px;
+  --radius-2xl: 32px; --radius-pill: 999px;
+
+  /* Glass surface (Figma effect "Glass/Surface") */
+  --glass-fill: rgba(40, 40, 40, 0.55);
+  --glass-stroke: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(32px);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+
+  /* Typography */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --fs-title: 32px; --fs-heading: 20px; --fs-body: 16px; --fs-caption: 14px; --fs-micro: 12px;
+
+  --tabbar-h: 84px;
+  --panel-w: 440px;
+}
