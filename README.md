@@ -1,2 +1,77 @@
-# it_enterpreneurship_travelling
-Find your travel bro in every country of the world
+# MeetMates
+
+Find your travel bro in every country of the world. This repository holds the **frontend** of MeetMates, built from the Figma prototype MeetNates-Narxoz (mobile and web, in EN, RU and KK). There is no backend yet: all data is mock data kept in the browser (`localStorage`).
+
+## Layout of the repository
+
+Two separate apps share one logic package:
+
+```
+apps/mobile      Mobile app (bottom tab bar, one screen at a time). Open on a phone or a narrow window.
+apps/web         Desktop app (left rail, side panel over the map). Needs a window of 900 px or wider.
+packages/core    Shared code: state and mock backend (store), EN, RU, KK dictionaries, data, helpers.
+```
+
+Each app has its own `index.html`, Vite config, layout, styles (`reset.css`, `tokens.css`, `base.css`) and tests, so they can be built and deployed on their own.
+
+## Run
+
+```bash
+npm install
+npm run dev:mobile   # http://localhost:5173
+npm run dev:web      # http://localhost:5173 (stop the other one first or pass --port)
+npm run build        # builds both apps into apps/*/dist
+npm test             # behaviour tests for both apps
+```
+
+Node 20 or newer. The map loads tiles from CARTO and OpenStreetMap, so it needs internet access.
+
+## What works
+
+Both apps have the same features. They differ in layout: the mobile app uses a bottom tab bar and full-screen pages, the web app a left rail and a side panel over the map.
+
+| Area | Screens and actions |
+| --- | --- |
+| Start | Language choice (EN, RU, KK), login with validation, Apple and Google buttons (demo sign-in), forgot password, sign up |
+| Onboarding | 7 steps: age (18+ check), name, photo upload, handle, role, interests, about me |
+| Map | Traveling and Showing modes, city search with fly-to, filters (rating, interests, age, gender), person sheet with add friend, message, book, report, block |
+| Booking | Date, time, format, duration, message. The other side answers after a few seconds (demo) |
+| Messages | Conversation list with unread badges and search, plain chat (Mila, Kiryukha) |
+| Requests | Incoming request cards. Accept opens a request chat with a meeting card, system message and quick replies. Decline marks the card |
+| Calendar | Month grid, meetings per day, cancel, rate a finished meeting (stars and tags) |
+| Profile | Stats, friends, notifications, edit profile, settings (language, switches, log out, delete account), help with FAQ and support form, terms |
+
+Language and all state persist in `localStorage` under `meetmates.v1`.
+
+## Structure of an app
+
+```
+apps/<mobile|web>/src/
+  components/    ui kit, navigation, map
+  pages/         Auth, Discover (map, filters, booking), Social (chat, requests, calendar), Account
+  styles/        reset.css, tokens.css (design tokens from Figma), base.css
+packages/core/src/
+  i18n/          EN, RU, KK dictionaries (RU and KK must have every EN key)
+  data/          mock people and cities
+  store.tsx      app state (reducer), toasts, demo timers
+```
+
+## Design tokens
+
+`apps/*/src/styles/tokens.css` mirrors the Figma variable collections `Color`, `Spacing`, `Radius` and `Semantic`. Components use the CSS variables, not raw values.
+
+## Photo packer, cursor, favicon
+
+- Photo packer: open `#/photos` in either app (no login needed). Drop a ZIP or images, set category (avatar, profile photo, city, place, map background, other) and who or what is on the photo, use "Apply to selected" for batches. Names look like `{category}_{subject}_{nn}.{ext}` (for example `avatar_tatiana_01.jpg`). "Download renamed ZIP" gives the photos under the new names plus `manifest.csv` (new name, original name, category, subject, size). Folder names inside an uploaded ZIP are used as the first guess for the subject. Everything happens in the browser, nothing is uploaded anywhere.
+- Custom cursor: lime arrow, ring over clickable elements, I-beam in text fields. Defined in `packages/core/src/styles/cursor.css`, switched off on touch screens.
+- Favicon: `apps/*/public/favicon.svg` with PNG fallbacks (`favicon-32.png`, `apple-touch-icon.png`).
+- Meeting review: stars, chips and a free-text comment (up to 300 characters). The comment is stored with the meeting and shown in the meeting list after rating.
+- Scrolling: every page, sheet and chat scrolls vertically inside its own container, so nothing is cut off on short screens.
+
+## Known limits
+
+- Avatars are generated initials. The photos from the Figma file are not included.
+- The globe from the design is a normal Leaflet map.
+- Kazakh texts were written without a native speaker and need review.
+- The terms and privacy text is a draft for the course project.
+- No real authentication, calls, push notifications or server. Phone and Apple or Google sign-in are demos.
