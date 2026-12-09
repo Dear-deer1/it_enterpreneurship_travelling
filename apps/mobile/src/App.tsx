@@ -52,7 +52,7 @@ function Shell() {
         <Route path="/notifications" element={<Guard><NotificationsPage /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {!publicRoute && authed && (!pathname.startsWith('/chat/') && !pathname.startsWith('/book/') && !pathname.startsWith('/filters') && !pathname.startsWith('/calendar/rate') && !['/settings', '/edit-profile', '/help', '/terms'].includes(pathname) && <TabBar />)}
+      {!publicRoute && authed && (!pathname.startsWith('/chat/') && !pathname.startsWith('/map/') && !pathname.startsWith('/book/') && !pathname.startsWith('/filters') && !pathname.startsWith('/calendar/rate') && !['/settings', '/edit-profile', '/help', '/terms'].includes(pathname) && <TabBar />)}
       <Toasts />
     </div>
   );

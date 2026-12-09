@@ -30,7 +30,7 @@ function seed(): State {
       { id: 'r3', personId: 'hana', date: iso(addDays(now, 5)), time: '09:00', format: 'walk', hours: 4, status: 'declined', place: place.hana, text: 'Looking for a hiking buddy.' },
     ],
     chats: [
-      { personId: 'kiryukha', unread: 0, meetingId: 'm1', messages: [
+      { personId: 'kiryukha', unread: 0, messages: [
         { id: uid(), from: 'kiryukha', text: 'Hi!', ts: t - 3600e3 * 30 }, { id: uid(), from: 'kiryukha', text: 'I got your request 😊', ts: t - 3600e3 * 30 + 1000 },
         { id: uid(), from: 'kiryukha', text: 'When do you want to meet? We can call and discuss)', ts: t - 3600e3 * 29 }, { id: uid(), from: 'me', text: 'Hi, Kiryukha! Nice to meet you))', ts: t - 3600e3 * 28 } ] },
       { personId: 'mila', unread: 1, messages: [
