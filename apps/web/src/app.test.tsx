@@ -20,7 +20,7 @@ async function signIn(u: ReturnType<typeof userEvent.setup>) {
   await u.click(screen.getByRole('button', { name: 'Continue' })); // photo is optional
   await u.type(screen.getByPlaceholderText('@'), 'maria_k'); await u.click(screen.getByRole('button', { name: 'Continue' }));
   await u.click(screen.getByRole('button', { name: 'Continue' })); // role
-  await u.click(screen.getByRole('button', { name: 'Coffee' })); await u.click(screen.getByRole('button', { name: 'Continue' }));
+  await u.click(screen.getByRole('button', { name: /Coffee/ })); await u.click(screen.getByRole('button', { name: 'Continue' }));
   await u.click(screen.getByRole('button', { name: 'Finish' }));
 }
 
