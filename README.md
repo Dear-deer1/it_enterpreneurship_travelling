@@ -60,6 +60,14 @@ packages/core/src/
 
 `apps/*/src/styles/tokens.css` mirrors the Figma variable collections `Color`, `Spacing`, `Radius` and `Semantic`. Components use the CSS variables, not raw values.
 
+## Photo packer, cursor, favicon
+
+- Photo packer: open `#/photos` in either app (no login needed). Drop a ZIP or images, set category (avatar, profile photo, city, place, map background, other) and who or what is on the photo, use "Apply to selected" for batches. Names look like `{category}_{subject}_{nn}.{ext}` (for example `avatar_tatiana_01.jpg`). "Download renamed ZIP" gives the photos under the new names plus `manifest.csv` (new name, original name, category, subject, size). Folder names inside an uploaded ZIP are used as the first guess for the subject. Everything happens in the browser, nothing is uploaded anywhere.
+- Custom cursor: lime arrow, ring over clickable elements, I-beam in text fields. Defined in `packages/core/src/styles/cursor.css`, switched off on touch screens.
+- Favicon: `apps/*/public/favicon.svg` with PNG fallbacks (`favicon-32.png`, `apple-touch-icon.png`).
+- Meeting review: stars, chips and a free-text comment (up to 300 characters). The comment is stored with the meeting and shown in the meeting list after rating.
+- Scrolling: every page, sheet and chat scrolls vertically inside its own container, so nothing is cut off on short screens.
+
 ## Known limits
 
 - Avatars are generated initials. The photos from the Figma file are not included.

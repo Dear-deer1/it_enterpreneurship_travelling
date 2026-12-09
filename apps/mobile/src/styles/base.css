@@ -166,3 +166,6 @@ details.faq { border-bottom: 1px solid rgba(255,255,255,.12); padding: 14px 4px;
 
 .map-warning { position: absolute; z-index: 1000; bottom: 110px; left: 16px; right: 16px; }
 
+.char-count { text-align: right; font-size: 13px; color: var(--text-secondary-on-dark); margin: 6px 4px 0; }
+.meet__comment { margin: 8px 0 0; font-size: 14px; color: var(--text-secondary-on-dark); overflow-wrap: anywhere; }
+.page__scroll, .chat, .sheet, .modal { min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }

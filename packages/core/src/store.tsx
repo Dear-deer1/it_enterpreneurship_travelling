@@ -8,7 +8,7 @@ export type Format = 'walk' | 'food' | 'coffee' | 'museum';
 export type Msg = { id: string; from: string; text: string; ts: number };
 export type Chat = { personId: string; messages: Msg[]; unread: number; meetingId?: string };
 export type Request = { id: string; personId: string; date: string; time: string; format: Format; hours: number; text: string; status: 'new' | 'accepted' | 'declined'; place: string };
-export type Meeting = { id: string; personId: string; date: string; time: string; format: Format; hours: number; place: string; status: 'pending' | 'upcoming' | 'done' | 'cancelled'; rating?: number; tags?: string[]; createdAt: number };
+export type Meeting = { id: string; personId: string; date: string; time: string; format: Format; hours: number; place: string; status: 'pending' | 'upcoming' | 'done' | 'cancelled'; rating?: number; tags?: string[]; comment?: string; createdAt: number };
 export type Notif = { id: string; type: 'request' | 'friend' | 'accepted' | 'message'; personId: string; ts: number; read: boolean };
 export type Filters = { city: string; rating: number; interests: InterestId[]; age: 'any' | 'peers' | 'pm2'; who: 'any' | 'f' | 'm'; ageMax: number };
 export type User = { email: string; age: number; name: string; photo: string | null; handle: string; role: 'trav' | 'show' | 'both'; interests: InterestId[]; bio: string; onboarded: boolean };
@@ -57,7 +57,7 @@ export type Action =
   | { type: 'send'; personId: string; from: string; text: string }
   | { type: 'read'; personId: string }
   | { type: 'book'; meeting: Meeting; text: string }
-  | { type: 'resolve'; id: string } | { type: 'cancel'; id: string } | { type: 'rate'; id: string; rating: number; tags: string[] }
+  | { type: 'resolve'; id: string } | { type: 'cancel'; id: string } | { type: 'rate'; id: string; rating: number; tags: string[]; comment?: string }
   | { type: 'friend'; id: string } | { type: 'notifs'; op: 'clear' | 'read-all' } | { type: 'notif-add'; notif: Notif }
   | { type: 'filters'; filters: Partial<Filters> | 'reset' } | { type: 'settings'; settings: Partial<State['settings']> }
   | { type: 'block'; id: string } | { type: 'logout' } | { type: 'wipe' };
@@ -87,7 +87,7 @@ export function reducer(s: State, a: Action): State {
     case 'book': return { ...s, meetings: [...s.meetings, a.meeting], chats: upsertChat(s.chats, a.meeting.personId, (c) => ({ ...c, meetingId: a.meeting.id, messages: [...c.messages, { id: uid(), from: 'me', text: a.text, ts: Date.now() }] })) };
     case 'resolve': return { ...s, meetings: s.meetings.map((m) => (m.id === a.id && m.status === 'pending' ? { ...m, status: 'upcoming' } : m)) };
     case 'cancel': return { ...s, meetings: s.meetings.map((m) => (m.id === a.id ? { ...m, status: 'cancelled' } : m)) };
-    case 'rate': return { ...s, meetings: s.meetings.map((m) => (m.id === a.id ? { ...m, rating: a.rating, tags: a.tags } : m)) };
+    case 'rate': return { ...s, meetings: s.meetings.map((m) => (m.id === a.id ? { ...m, rating: a.rating, tags: a.tags, comment: a.comment?.trim() || undefined } : m)) };
     case 'friend': return { ...s, friends: s.friends.includes(a.id) ? s.friends.filter((f) => f !== a.id) : [...s.friends, a.id] };
     case 'notifs': return { ...s, notifs: a.op === 'clear' ? [] : s.notifs.map((n) => ({ ...n, read: true })) };
     case 'notif-add': return { ...s, notifs: [a.notif, ...s.notifs] };

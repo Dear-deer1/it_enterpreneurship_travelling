@@ -168,13 +168,14 @@ function MeetingRow({ m, onCancel }: { m: Meeting; onCancel: () => void }) {
           : m.status === 'pending' ? <span>{t('pending')}</span>
           : <button type="button" className="link" onClick={onCancel}>{t('cancelMeeting')}</button>}
       </div>
+      {m.comment && <p className="meet__comment">{m.comment}</p>}
     </div>
   );
 }
 
 export function RatePage() {
   const { t, dispatch, toast, s } = useApp(); const nav = useNavigate(); const { id } = useParams(); const m = s.meetings.find((x) => x.id === id); const p = m && personById(m.personId);
-  const [stars, setStars] = useState(0); const [tags, setTags] = useState<string[]>([]);
+  const [stars, setStars] = useState(0); const [tags, setTags] = useState<string[]>([]); const [comment, setComment] = useState('');
   useEffect(() => { if (!m) nav('/calendar', { replace: true }); }, [m, nav]);
   if (!m || !p) return null;
   const TAGS = ['t_kind', 't_punctual', 't_fun', 't_safe', 't_guide'] as const;
@@ -184,7 +185,8 @@ export function RatePage() {
       <div style={{ display: 'grid', placeItems: 'center', gap: 10, margin: '16px 0' }}><Avatar name={p.name} size={88} /><h2 style={{ textAlign: 'center', fontSize: 22 }}>{t('rateQ', { name: p.name })}</h2></div>
       <div className="stars" role="radiogroup" aria-label={t('rate')}>{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" role="radio" aria-checked={stars === n} aria-label={`${n}`} aria-pressed={n <= stars} onClick={() => setStars(n)}>★</button>)}</div>
       {stars > 0 && <><div className="section-h">{t('rateTags')}</div><div className="chips">{TAGS.map((k) => <Chip key={k} on={tags.includes(k)} onClick={() => setTags((x) => x.includes(k) ? x.filter((y) => y !== k) : [...x, k])}>{t(k)}</Chip>)}</div></>}
-      <div className="footer-actions" style={{ padding: '24px 0' }}><Button block disabled={!stars} onClick={() => { dispatch({ type: 'rate', id: m.id, rating: stars, tags }); toast(t('rated')); nav('/calendar', { replace: true, state: { date: m.date } }); }}>{t('rateSend')}</Button></div>
+      <label className="section-h" htmlFor="rate-comment">{t('commentLabel')}</label><textarea id="rate-comment" className="input input--area" rows={4} maxLength={300} value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t('commentPh')} /><div className="char-count">{comment.length}/300</div>
+      <div className="footer-actions" style={{ padding: '24px 0' }}><Button block disabled={!stars} onClick={() => { dispatch({ type: 'rate', id: m.id, rating: stars, tags, comment }); toast(t('rated')); nav('/calendar', { replace: true, state: { date: m.date } }); }}>{t('rateSend')}</Button></div>
     </Page>
   );
 }

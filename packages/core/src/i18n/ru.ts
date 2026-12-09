@@ -32,5 +32,6 @@ export const ru: Record<Key, string> = {
   you: 'Вы', online: 'онлайн', reportUser: 'Пожаловаться', blocked: 'Пользователь заблокирован', block: 'Заблокировать', reported: 'Жалоба отправлена',
   callsDemo: 'В демо-версии звонки недоступны', pending: 'ОЖИДАЕТ', demoSignIn: 'Вход через демо-аккаунт',
   attach: 'Прикрепить',
+  commentLabel: 'Ваш комментарий', commentPh: 'Напишите комментарий (необязательно)',
   loadingMap: 'Загрузка карты', mapOffline: 'Не удалось загрузить карту. Проверьте соединение.', clearFilters: 'Сбросить фильтры',
 };

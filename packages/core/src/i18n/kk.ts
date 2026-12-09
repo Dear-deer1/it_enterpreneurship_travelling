@@ -32,5 +32,6 @@ export const kk: Record<Key, string> = {
   you: 'Сіз', online: 'онлайн', reportUser: 'Шағымдану', blocked: 'Пайдаланушы бұғатталды', block: 'Бұғаттау', reported: 'Шағым жіберілді',
   callsDemo: 'Демо нұсқада қоңыраулар қолжетімсіз', pending: 'КҮТУДЕ', demoSignIn: 'Демо аккаунт арқылы кірдіңіз',
   attach: 'Тіркеу',
+  commentLabel: 'Пікіріңіз', commentPh: 'Пікір қалдырыңыз (міндетті емес)',
   loadingMap: 'Карта жүктелуде', mapOffline: 'Карта плиткалары жүктелмеді. Байланысты тексеріңіз.', clearFilters: 'Сүзгілерді тазалау',
 };

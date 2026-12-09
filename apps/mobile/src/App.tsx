@@ -1,6 +1,6 @@
 import { useCallback, type ReactNode } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { AppProvider, useApp } from '@meetmates/core';
+import { AppProvider, PhotoPacker, useApp } from '@meetmates/core';
 import { Toasts } from './components/ui';
 import { TabBar } from './components/Nav';
 import { MapView } from './components/MapView';
@@ -34,6 +34,7 @@ function Shell() {
         <Route path="/" element={<LanguagePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route path="/photos" element={<PhotosRoute />} />
         <Route path="/help" element={<HelpPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/map" element={<Guard><MapPage /></Guard>} />
@@ -57,6 +58,8 @@ function Shell() {
     </div>
   );
 }
+
+function PhotosRoute() { const nav = useNavigate(); const { s } = useApp(); return <PhotoPacker lang={s.lang ?? 'en'} onBack={() => nav(-1)} />; }
 
 export default function App() {
   return <AppProvider><HashRouter><Shell /></HashRouter></AppProvider>;

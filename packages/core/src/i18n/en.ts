@@ -31,6 +31,7 @@ export const en = {
   you: 'You', online: 'online', reportUser: 'Report', blocked: 'User blocked', block: 'Block', reported: 'Report sent',
   callsDemo: 'Calls are not available in this demo', pending: 'PENDING', demoSignIn: 'Signed in with a demo account',
   attach: 'Attach',
+  commentLabel: 'Your comment', commentPh: 'Add a comment (optional)',
   loadingMap: 'Loading map', mapOffline: 'The map tiles could not be loaded. Check your connection.', clearFilters: 'Clear filters',
 } as const;
 export type Key = keyof typeof en;

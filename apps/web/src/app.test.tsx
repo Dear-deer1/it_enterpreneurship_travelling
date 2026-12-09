@@ -73,8 +73,11 @@ describe('MeetMates frontend', () => {
     await u.click(screen.getAllByRole('button', { name: label })[0]);
     await u.click(await screen.findByRole('button', { name: 'Rate meeting' }));
     await u.click(screen.getByRole('radio', { name: '5' })); await u.click(screen.getByRole('button', { name: 'Kind' }));
+    await u.type(screen.getByPlaceholderText('Add a comment (optional)'), 'Great walk');
+    expect(screen.getByText('10/300')).toBeTruthy();
     await u.click(screen.getByRole('button', { name: 'Submit' }));
     await waitFor(() => expect(screen.getByText('Rated 5/5')).toBeTruthy());
+    expect(screen.getByText('Great walk')).toBeTruthy();
     await u.click(screen.getByRole('button', { name: 'Profile' })); await u.click(screen.getAllByRole('button', { name: 'Settings' })[0]);
     await u.click(screen.getByRole('button', { name: 'RU' }));
     expect(screen.getByText('Настройки')).toBeTruthy();
