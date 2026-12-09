@@ -68,6 +68,10 @@ packages/core/src/
 - Meeting review: stars, chips and a free-text comment (up to 300 characters). The comment is stored with the meeting and shown in the meeting list after rating.
 - Scrolling: every page, sheet and chat scrolls vertically inside its own container, so nothing is cut off on short screens.
 
+## GitHub Pages
+
+Workflow `.github/workflows/pages.yml` builds both apps on every push to `main` and publishes them to `/mobile/` and `/web/` (with a small landing page at the root). One-time setup: repository Settings, Pages, Source: GitHub Actions. The photo packer is at `/web/#/photos` and `/mobile/#/photos`.
+
 ## Known limits
 
 - Avatars are generated initials. The photos from the Figma file are not included.

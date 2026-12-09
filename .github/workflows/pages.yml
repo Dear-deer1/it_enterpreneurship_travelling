@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r apps/mobile/dist _site/mobile
+          cp -r apps/web/dist _site/web
+          cat > _site/index.html <<'HTML'
+          <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeetMates</title>
+          <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;background:#090909;color:#fff;font:600 18px Inter,system-ui,sans-serif;text-align:center}a{display:block;padding:16px 32px;border-radius:999px;background:#c4ff0f;color:#161616;text-decoration:none}</style></head>
+          <body><h1>MeetMates</h1><a href="./mobile/">Mobile version</a><a href="./web/">Desktop version</a></body></html>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
