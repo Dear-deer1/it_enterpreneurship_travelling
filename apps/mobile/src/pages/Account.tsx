@@ -7,12 +7,12 @@ import { Avatar, Button, Chip, Field, Icon, Page, Switch, TopBar, Segmented } fr
 import { fmtTime } from '@meetmates/core';
 
 export function ProfilePage() {
-  const { s, t, unreadNotifs, newRequests } = useApp(); const nav = useNavigate(); const u = s.user!;
+  const { s, t, unreadNotifs, newRequests, pro } = useApp(); const nav = useNavigate(); const u = s.user!;
   const done = s.meetings.filter((m) => m.status === 'done' || (m.status === 'upcoming' && m.rating !== undefined));
   const rated = s.meetings.filter((m) => m.rating !== undefined);
   const avg = rated.length ? (rated.reduce((a, m) => a + (m.rating ?? 0), 0) / rated.length).toFixed(1) : '0';
-  const rows: [string, string, number | undefined][] = [
-    ['/calendar', t('myMeetings'), s.meetings.filter((m) => m.status === 'upcoming').length], ['/messages', t('messages'), s.chats.length],
+  const rows: [string, string, number | string | undefined][] = [
+    ['/subscription', t('proName'), pro ? t('planPro') : t('planFree')], ['/calendar', t('myMeetings'), s.meetings.filter((m) => m.status === 'upcoming').length], ['/messages', t('messages'), s.chats.length],
     ['/requests', t('requests'), newRequests], ['/notifications', t('notifications'), unreadNotifs], ['/friends', t('friends'), s.friends.length], ['/edit-profile', t('editProfile'), undefined],
   ];
   return (
@@ -21,7 +21,7 @@ export function ProfilePage() {
       <div style={{ display: 'grid', placeItems: 'center', gap: 6, textAlign: 'center' }}>
         <Avatar name={u.name || 'Me'} size={110} photo={u.photo} />
         <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 30, textTransform: 'uppercase', letterSpacing: '.04em' }}>{u.name}</h1>
-        <span style={{ color: 'var(--accent-purple)' }}>@{u.handle}</span><span>{t('yearsOld', { n: u.age })}</span>
+        <span style={{ color: 'var(--accent-purple)' }}>@{u.handle}</span>{pro && <span className="pro-badge">{t('proBadge')}</span>}<span>{t('yearsOld', { n: u.age })}</span>
         {u.bio && <p className="page-sub" style={{ margin: 0 }}>{u.bio}</p>}
       </div>
       <div className="stats"><div><b>{done.length}</b><span>{t('walks')}</span></div><div><b>{avg}</b><span>{t('ratingL')}</span></div><div><b>{rated.length}</b><span>{t('ratings')}</span></div></div>

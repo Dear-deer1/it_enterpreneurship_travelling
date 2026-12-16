@@ -63,7 +63,7 @@ packages/core/src/
 ## Photo packer, cursor, favicon
 
 - Photo packer: open `#/photos` in either app (no login needed). Drop a ZIP or images, set category (avatar, profile photo, city, place, map background, other) and who or what is on the photo, use "Apply to selected" for batches. Names look like `{category}_{subject}_{nn}.{ext}` (for example `avatar_tatiana_01.jpg`). "Download renamed ZIP" gives the photos under the new names plus `manifest.csv` (new name, original name, category, subject, size). Folder names inside an uploaded ZIP are used as the first guess for the subject. Everything happens in the browser, nothing is uploaded anywhere.
-- Custom cursor: lime arrow, ring over clickable elements, I-beam in text fields. Defined in `packages/core/src/styles/cursor.css`, switched off on touch screens.
+- Custom cursor: lime arrow, purple ring over clickable elements, I-beam in text fields. Defined in `packages/core/src/styles/cursor.css`, switched off on touch screens.
 - Favicon: `apps/*/public/favicon.svg` with PNG fallbacks (`favicon-32.png`, `apple-touch-icon.png`).
 - Meeting review: stars, chips and a free-text comment (up to 300 characters). The comment is stored with the meeting and shown in the meeting list after rating.
 - Scrolling: every page, sheet and chat scrolls vertically inside its own container, so nothing is cut off on short screens.
@@ -77,6 +77,23 @@ packages/core/src/
 ## GitHub Pages
 
 Workflow `.github/workflows/pages.yml` builds both apps on every push to `main` and publishes them to `/mobile/` and `/web/` (with a small landing page at the root). One-time setup: repository Settings, Pages, Source: GitHub Actions. The photo packer is at `/web/#/photos` and `/mobile/#/photos`.
+
+## MeetMates Pro (subscription and paywall)
+
+Both apps have the same plans, taken from slide 6 of the final deck: Free and Pro at $12 a month. Payments are a demo: nothing is charged, and only the card brand and the last 4 digits are kept in the browser.
+
+| | Free | Pro |
+| --- | --- | --- |
+| Meeting requests | 3 a month, then the paywall opens | Unlimited |
+| Interest and age filters | Locked (PRO label, tap opens the paywall) | Open |
+| Commission on confirmed meetings | 20% | 10% |
+| Pro badge on the profile | No | Yes |
+
+Screens and routes: `/pro` (paywall with Free against Pro and the reason it opened), `/checkout` (card, Apple Pay, Google Pay), `/subscribed` (success), `/subscription` (status, usage, payment method, receipts, cancel or resume, demo controls). Entry points: Profile, the booking form after the 3rd request, and the locked filters.
+
+For presenting: card `4242 4242 4242 4242` succeeds (the "Use demo card" link fills it), `4000 0000 0000 0002` is declined. On the Subscription screen, "Switch back to Free" and "Reset free requests" let you show every flow again without clearing the browser. Cancelling keeps Pro until the renewal date, and the saved plan is checked again when the app opens (a cancelled plan ends, an active one renews).
+
+The plan logic lives in `packages/core/src/subscription.ts` and the store, the screens in `apps/*/src/pages/Pro.tsx`, the styles in `packages/core/src/styles/pro.css` (web panel overrides in `apps/web/src/styles/pro-web.css`).
 
 ## Known limits
 

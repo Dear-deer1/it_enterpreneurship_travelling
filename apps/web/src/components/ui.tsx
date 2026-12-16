@@ -20,6 +20,9 @@ export const Icon = {
   video: I('M4 7h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM15 11l6-3v8l-6-3'),
   dots: I('M12 5.5v.01M12 12v.01M12 18.5v.01'), chevron: I('M9 5l7 7-7 7'), userPlus: I('M10 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM3 20a7 7 0 0 1 14 0M19 8v6M16 11h6'),
   trash: I('M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'),
+  lock: I('M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z'),
+  star: I('M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6L3.3 9.3l6.1-.7L12 3Z'),
+  card: I('M3 6h18v12H3zM3 10h18M7 15h4'),
 };
 
 export function Avatar({ name, size = 48, photo, online }: { name: string; size?: number; photo?: string | null; online?: boolean }) {

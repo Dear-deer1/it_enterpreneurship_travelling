@@ -1,0 +1,59 @@
+/* MeetMates Pro: paywall, checkout, subscription. Dark by default (mobile); the web app lights the panel by overriding the --pro-* variables. */
+.page { --pro-surface: rgba(255,255,255,.1); --pro-border: rgba(255,255,255,.18); --pro-text-2: var(--text-secondary-on-dark); --pro-strong: var(--accent-lime); --pro-on-strong: var(--text-primary-on-light); }
+
+.pro-hero { display: grid; justify-items: center; text-align: center; gap: 6px; margin: 4px 0 18px; }
+.pro-hero__icon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--pro-strong); color: var(--pro-on-strong); box-shadow: 0 0 0 8px rgba(196,255,15,.16); }
+.pro-hero__icon svg { width: 34px; height: 34px; }
+.pro-hero__icon--ok { background: var(--status-online); }
+.pro-title { font-family: var(--font-display); font-size: 34px; text-transform: uppercase; letter-spacing: .04em; margin-top: 6px; }
+.pro-hero .page-sub { margin: 0; }
+.pro-fine { color: var(--pro-text-2); font-size: 13px; text-align: center; margin: 0; }
+.pro-fine--note { margin-top: 8px; padding-bottom: 8px; }
+
+.pro-banner { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius-l); background: var(--bg-purple-dark); border: 1px solid var(--accent-purple); margin-bottom: 16px; color: #fff; }
+.pro-banner b { display: block; font-size: 16px; } .pro-banner small { display: block; margin-top: 4px; color: var(--text-on-purple-disabled); font-size: 13px; line-height: 1.35; }
+.pro-banner__icon { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); }
+.pro-banner__icon svg { width: 20px; height: 20px; }
+
+.benefits { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.benefits li { display: flex; gap: 12px; align-items: flex-start; }
+.benefits b { display: block; font-size: 16px; } .benefits small { display: block; color: var(--pro-text-2); font-size: 14px; margin-top: 2px; }
+.benefit__icon { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pro-strong); color: var(--pro-on-strong); }
+.benefit__icon svg { width: 16px; height: 16px; stroke-width: 2.4; }
+
+.compare { border-radius: var(--radius-xl); border: 1px solid var(--pro-border); background: var(--pro-surface); overflow: hidden; margin-bottom: 8px; }
+.compare__row { display: grid; grid-template-columns: 1.5fr .8fr .9fr; align-items: center; min-height: 48px; border-bottom: 1px solid var(--pro-border); font-size: 14px; }
+.compare__row:last-child { border-bottom: 0; }
+.compare__row > span { padding: 8px 10px; display: flex; align-items: center; }
+.compare__row > span:not(:first-child) { justify-content: center; text-align: center; }
+.compare__row .is-pro { background: rgba(196,255,15,.16); font-weight: 700; }
+.compare__row--head { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--pro-text-2); min-height: 40px; }
+.tick svg { width: 18px; height: 18px; stroke-width: 2.4; } .tick--yes { color: var(--accent-lime); } .tick--no { color: var(--pro-text-2); }
+
+.footer-actions--col { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 0 12px; }
+.footer-actions--col .pro-fine { margin-top: -4px; }
+.footer-actions--sticky { position: sticky; bottom: -32px; z-index: 3; margin: 0 -16px; padding: 20px 16px 28px; background: linear-gradient(180deg, rgba(10,10,10,0), rgba(10,10,10,.9) 28%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+.order { border-radius: var(--radius-xl); border: 1px solid var(--pro-border); background: var(--pro-surface); padding: 16px; margin: 6px 0 4px; }
+.order__row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 16px; }
+.order__row--total { border-top: 1px solid var(--pro-border); margin-top: 6px; padding-top: 12px; font-size: 18px; }
+.order small { display: block; margin-top: 8px; color: var(--pro-text-2); font-size: 13px; }
+.pay-error { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--radius-m); background: rgba(255,56,60,.14); border: 1px solid var(--status-danger); color: var(--status-danger); font-size: 14px; }
+.btn--apple { background: #000; color: #fff; border: 1px solid #444; } .btn--google { background: #fff; color: #161616; border: 1px solid #ccc; }
+
+.plan-card { border-radius: var(--radius-xl); border: 1px solid var(--pro-border); background: var(--pro-surface); padding: 18px; display: grid; gap: 6px; }
+.plan-card--pro { border-color: var(--pro-strong); box-shadow: 0 0 0 1px var(--pro-strong) inset; }
+.plan-card small { color: var(--pro-text-2); font-size: 13px; }
+.plan-card__name { display: flex; align-items: center; gap: 10px; font-size: 26px; } .plan-card__line { font-size: 15px; }
+.meter { height: 10px; border-radius: 999px; background: rgba(128,128,128,.28); overflow: hidden; } .meter i { display: block; height: 100%; background: var(--pro-strong); border-radius: 999px; transition: width .25s; }
+.pro-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .08em; background: var(--accent-lime); color: #161616; vertical-align: middle; }
+
+.quota { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 14px; border-radius: var(--radius-m); background: var(--pro-surface); border: 1px solid var(--pro-border); font-size: 14px; }
+.quota--out { border-color: var(--accent-orange); background: rgba(255,127,87,.14); }
+.quota .link { flex: none; font-weight: 600; }
+
+.pro-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; background: var(--accent-lime); color: #161616; }
+.pro-pill svg { width: 13px; height: 13px; stroke-width: 2.2; }
+.is-locked { position: relative; opacity: .55; }
+label.is-locked { display: block; }
+.lock-cover { position: absolute; inset: 0; cursor: pointer; background: transparent; }

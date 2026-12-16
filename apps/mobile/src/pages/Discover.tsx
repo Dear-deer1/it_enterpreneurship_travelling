@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CITIES, INTERESTS, personById, type InterestId } from '@meetmates/core';
 import { peopleVisible, useApp, type Format } from '@meetmates/core';
-import { addDays, filterPeople, fmtDate, iso } from '@meetmates/core';
+import { addDays, effectiveFilters, filterPeople, fmtDate, iso, FREE_REQUESTS_PER_MONTH } from '@meetmates/core';
 import { Avatar, Button, Chip, Field, Icon, Page, Segmented, TopBar } from '../components/ui';
 
 export function useVisiblePeople() {
   const { s } = useApp();
-  return useMemo(() => filterPeople(peopleVisible(s), s.mode, s.filters, s.user), [s]);
+  return useMemo(() => filterPeople(peopleVisible(s), s.mode, effectiveFilters(s), s.user), [s]);
 }
 
 export function MapPage() {
@@ -19,7 +19,8 @@ export function MapPage() {
     const c = CITIES.find((x) => x.name.toLowerCase() === q.trim().toLowerCase());
     if (c) window.dispatchEvent(new CustomEvent('mm:flyto', { detail: { lat: c.lat, lng: c.lng, zoom: 10 } }));
   };
-  const activeFilters = s.filters.rating || s.filters.interests.length || s.filters.age !== 'any' || s.filters.who !== 'any' || s.filters.ageMax < 60;
+  const ef = effectiveFilters(s);
+  const activeFilters = ef.rating || ef.interests.length || ef.age !== 'any' || ef.who !== 'any' || ef.ageMax < 60;
   return (
     <main className="page page--transparent" aria-label={t('findOnMap')}>
       <div className="map-top">
@@ -68,7 +69,8 @@ function LocalSheet({ id }: { id: string }) {
 }
 
 export function FiltersPage() {
-  const { s, dispatch, t } = useApp(); const nav = useNavigate(); const f = s.filters;
+  const { s, dispatch, t, pro } = useApp(); const nav = useNavigate(); const f = effectiveFilters(s);
+  const goPro = () => nav('/pro', { state: { from: '/filters', reason: 'filters' } });
   const set = (x: Partial<typeof f>) => dispatch({ type: 'filters', filters: x });
   const count = useVisiblePeople().length;
   const toggle = (i: InterestId) => set({ interests: f.interests.includes(i) ? f.interests.filter((x) => x !== i) : [...f.interests, i] });
@@ -79,11 +81,11 @@ export function FiltersPage() {
         <Field label={t('where')}><input className="input" placeholder={t('city')} value={f.city} onChange={(e) => set({ city: e.target.value })} list="cities2" /><datalist id="cities2">{CITIES.map((c) => <option key={c.name} value={c.name} />)}</datalist></Field>
         <div className="section-h">{t('rating')}</div>
         <div className="chips">{[4.9, 4.5, 4, 3].map((r) => <Chip key={r} on={f.rating === r} onClick={() => set({ rating: f.rating === r ? 0 : r })}>min {r.toFixed(1)}</Chip>)}</div>
-        <div className="section-h">{t('interests')}</div>
-        <div className="chips">{INTERESTS.map((i) => <Chip key={i.id} on={f.interests.includes(i.id)} onClick={() => toggle(i.id)}>{t(i.key)}</Chip>)}</div>
-        <div className="section-h">{t('age')}</div>
-        <div className="chips">{([['peers', t('myPeers')], ['pm2', t('plusMinus')], ['any', t('any')]] as const).map(([id, l]) => <Chip key={id} on={f.age === id} onClick={() => set({ age: id })}>{l}</Chip>)}</div>
-        <label style={{ display: 'block', marginTop: 14, fontSize: 14 }}>18 - {f.ageMax >= 60 ? '60+' : f.ageMax}<input className="range" type="range" min={18} max={60} value={f.ageMax} onChange={(e) => set({ ageMax: Number(e.target.value) })} aria-label={t('age')} /></label>
+        <div className="section-h">{t('interests')}{!pro && <button type="button" className="pro-pill" onClick={goPro}>{Icon.lock}{t('proBadge')}</button>}</div>
+        <div className={`chips${pro ? '' : ' is-locked'}`}>{INTERESTS.map((i) => <Chip key={i.id} on={f.interests.includes(i.id)} onClick={() => (pro ? toggle(i.id) : goPro())}>{t(i.key)}</Chip>)}</div>
+        <div className="section-h">{t('age')}{!pro && <button type="button" className="pro-pill" onClick={goPro}>{Icon.lock}{t('proBadge')}</button>}</div>
+        <div className={`chips${pro ? '' : ' is-locked'}`}>{([['peers', t('myPeers')], ['pm2', t('plusMinus')], ['any', t('any')]] as const).map(([id, l]) => <Chip key={id} on={f.age === id} onClick={() => (pro ? set({ age: id }) : goPro())}>{l}</Chip>)}</div>
+        <label style={{ display: 'block', marginTop: 14, fontSize: 14 }} className={pro ? '' : 'is-locked'}>18 - {f.ageMax >= 60 ? '60+' : f.ageMax}<input className="range" type="range" min={18} max={60} value={f.ageMax} disabled={!pro} onChange={(e) => set({ ageMax: Number(e.target.value) })} aria-label={t('age')} />{!pro && <button type="button" className="lock-cover" aria-label={t('proUnlock')} onClick={goPro} />}</label>
         <div className="section-h">{t('lookingFor')}</div>
         <div className="chips">{([['f', t('women')], ['m', t('men')], ['any', t('any')]] as const).map(([id, l]) => <Chip key={id} on={f.who === id} onClick={() => set({ who: id })}>{l}</Chip>)}</div>
       </div>
@@ -97,17 +99,23 @@ export function FiltersPage() {
 
 const FORMATS: Format[] = ['walk', 'food', 'coffee', 'museum'];
 export function BookPage() {
-  const { t, book, toast } = useApp(); const nav = useNavigate(); const { id } = useParams(); const p = personById(id ?? '');
+  const { t, book, toast, pro, requestsLeft } = useApp(); const nav = useNavigate(); const { id } = useParams(); const p = personById(id ?? '');
   const today = iso(new Date());
   const [date, setDate] = useState(iso(addDays(new Date(), 1))); const [time, setTime] = useState('14:00'); const [format, setFormat] = useState<Format>('walk'); const [hours, setHours] = useState(2); const [text, setText] = useState('');
   useEffect(() => { if (!p) nav('/map', { replace: true }); }, [p, nav]);
   if (!p) return null;
   const dateBad = !date || date < today;
-  const submit = () => { if (dateBad) return; book(p.id, { date, time, format, hours, text: text.trim() || t('notePh') }); toast(t('requestSent', { name: p.name })); nav(`/chat/${p.id}`, { replace: true }); };
+  const goPro = () => nav('/pro', { state: { from: `/book/${p.id}`, reason: 'requests' } });
+  const submit = () => {
+    if (dateBad) return;
+    if (!book(p.id, { date, time, format, hours, text: text.trim() || t('notePh') })) { goPro(); return; }
+    toast(t('requestSent', { name: p.name })); nav(`/chat/${p.id}`, { replace: true });
+  };
   return (
     <Page bar={false}>
       <TopBar title={t('newMeeting')} />
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '8px 0 16px' }}><Avatar name={p.name} size={52} online={p.online} /><div><small style={{ opacity: .6 }}>{t('withWho')}</small><div style={{ fontSize: 20, fontWeight: 600 }}>{p.name}</div></div></div>
+      {!pro && <div className={`quota${requestsLeft === 0 ? ' quota--out' : ''}`} role="status"><span>{requestsLeft === 0 ? t('whyRequests', { n: FREE_REQUESTS_PER_MONTH }) : t('requestsLeftHint', { n: requestsLeft, max: FREE_REQUESTS_PER_MONTH })}</span><button type="button" className="link" onClick={goPro}>{t('getProLink')}</button></div>}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         <Field label={t('date')} error={dateBad ? t('pickDate') : ''} htmlFor="d"><input id="d" className="input" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} /></Field>
         <Field label={t('time')} htmlFor="tm"><input id="tm" className="input" type="time" value={time} onChange={(e) => setTime(e.target.value)} /></Field>

@@ -11,7 +11,7 @@ export function TabBar() {
     { to: '/map', icon: Icon.pin, label: t('findOnMap'), on: active(pathname, '/map', '/filters', '/book') },
     { to: '/messages', icon: Icon.chat, label: t('messages'), on: active(pathname, '/messages', '/chat', '/requests'), dot: unreadTotal > 0 },
     { to: '/calendar', icon: Icon.cal, label: t('myMeetings'), on: active(pathname, '/calendar') },
-    { to: '/profile', icon: Icon.user, label: t('profile'), on: active(pathname, '/profile', '/settings', '/edit-profile', '/friends', '/notifications', '/help', '/terms') },
+    { to: '/profile', icon: Icon.user, label: t('profile'), on: active(pathname, '/profile', '/settings', '/edit-profile', '/friends', '/notifications', '/help', '/terms', '/subscription', '/pro', '/checkout', '/subscribed') },
   ];
   return (
     <nav className="tabbar glass" aria-label="Main">

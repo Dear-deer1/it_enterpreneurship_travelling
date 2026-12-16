@@ -7,6 +7,7 @@ import { MapView } from './components/MapView';
 import { LanguagePage, LoginPage, OnboardingPage } from './pages/Auth';
 import { BookPage, FiltersPage, MapPage, useVisiblePeople } from './pages/Discover';
 import { CalendarPage, ChatPage, MessagesPage, RatePage, RequestsPage } from './pages/Social';
+import { CheckoutPage, ProPage, SubscribedPage, SubscriptionPage } from './pages/Pro';
 import { EditProfilePage, FriendsPage, HelpPage, NotificationsPage, ProfilePage, SettingsPage, TermsPage } from './pages/Account';
 
 /** Sends the visitor to the right step: language, login, onboarding. */
@@ -22,7 +23,6 @@ function Shell() {
   const { pathname } = useLocation(); const nav = useNavigate(); const { s } = useApp();
   const people = useVisiblePeople();
   const authed = !!s.user?.onboarded && !!s.lang;
-  const isMap = pathname.startsWith('/map');
   const mapVisible = authed;
   const selected = pathname.startsWith('/map/') ? pathname.split('/')[2] : undefined;
   const onSelect = useCallback((id: string) => nav(`/map/${id}`), [nav]);
@@ -50,6 +50,10 @@ function Shell() {
         <Route path="/settings" element={<Guard><SettingsPage /></Guard>} />
         <Route path="/edit-profile" element={<Guard><EditProfilePage /></Guard>} />
         <Route path="/friends" element={<Guard><FriendsPage /></Guard>} />
+        <Route path="/pro" element={<Guard><ProPage /></Guard>} />
+        <Route path="/checkout" element={<Guard><CheckoutPage /></Guard>} />
+        <Route path="/subscribed" element={<Guard><SubscribedPage /></Guard>} />
+        <Route path="/subscription" element={<Guard><SubscriptionPage /></Guard>} />
         <Route path="/notifications" element={<Guard><NotificationsPage /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

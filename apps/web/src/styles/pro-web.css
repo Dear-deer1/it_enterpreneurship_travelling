@@ -1,0 +1,14 @@
+/* The web panel is light, so Pro screens switch their surfaces to light values. */
+.page:not(.page--transparent) { --pro-surface: var(--bg-light); --pro-border: #dcdcdc; --pro-text-2: var(--text-secondary-on-light); --pro-strong: var(--accent-lime); }
+.page:not(.page--transparent) .pro-banner { background: var(--accent-lavender); border-color: var(--accent-purple); color: var(--text-primary-on-light); }
+.page:not(.page--transparent) .pro-banner small { color: #4b3a6e; }
+.page:not(.page--transparent) .pro-banner__icon { background: rgba(255,255,255,.55); }
+.page:not(.page--transparent) .compare__row .is-pro { background: rgba(196,255,15,.38); }
+.page:not(.page--transparent) .tick--yes { color: #1f7a00; }
+.page:not(.page--transparent) .pro-badge { color: #161616; }
+.page:not(.page--transparent) .quota--out { background: #ffe9e1; }
+.page:not(.page--transparent) .pay-error { background: #ffe5e6; }
+.page:not(.page--transparent) .benefit__icon, .page:not(.page--transparent) .pro-hero__icon { color: #161616; }
+.page:not(.page--transparent) .footer-actions--sticky { background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.95) 28%); bottom: -24px; }
+.page:not(.page--transparent) .seg { background: var(--bg-light); border-color: transparent; box-shadow: none; }
+.page:not(.page--transparent) .seg button:not([aria-pressed='true']) { color: var(--text-secondary-on-light); }

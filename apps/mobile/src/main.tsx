@@ -5,5 +5,6 @@ import './styles/base.css';
 import '@meetmates/core/src/styles/cursor.css';
 import '@meetmates/core/src/styles/globe.css';
 import '@meetmates/core/src/photos/photos.css';
+import '@meetmates/core/src/styles/pro.css';
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);

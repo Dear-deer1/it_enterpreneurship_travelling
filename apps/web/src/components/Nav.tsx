@@ -19,7 +19,7 @@ export function Rail() {
       {items.map((x) => <button key={x.to} type="button" aria-label={x.label} aria-current={x.on ? 'page' : undefined} onClick={() => nav(x.to)}>{x.icon}{x.dot && <i className="dot" />}</button>)}
       <span className="spacer" />
       <button type="button" aria-label={t('settings')} aria-current={active(pathname, '/settings', '/help', '/terms') ? 'page' : undefined} onClick={() => nav('/settings')}>{Icon.gear}</button>
-      <button type="button" aria-label={t('profile')} aria-current={active(pathname, '/profile', '/edit-profile') ? 'page' : undefined} onClick={() => nav('/profile')} style={{ background: 'none' }}>
+      <button type="button" aria-label={t('profile')} aria-current={active(pathname, '/profile', '/edit-profile', '/subscription', '/pro', '/checkout', '/subscribed') ? 'page' : undefined} onClick={() => nav('/profile')} style={{ background: 'none' }}>
         <Avatar name={s.user?.name || 'Me'} size={48} photo={s.user?.photo} />
       </button>
     </nav>
