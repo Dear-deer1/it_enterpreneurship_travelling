@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   COMMISSION, addMonth, DECLINED_CARD, DEMO_CARD, FREE_REQUESTS_PER_MONTH, PRO_PRICE, cardBrand, digits, expiryOk, fmtLongDate, formatCardNumber, formatExpiry,
-  luhn, money, nextMonthStart, requestsUsed, useApp, type Card, type PayMethod,
+  luhn, money, nextMonthStart, requestsUsed, useApp, CobeBackground, type Card, type PayMethod,
 } from '@meetmates/core';
 import { Button, Field, Icon, Page, Segmented, TopBar } from '../components/ui';
 
@@ -25,6 +25,7 @@ export function ProPage() {
     <Page bar={false}>
       <TopBar title="" onBack={() => nav(st.from ?? '/profile')} />
       <div className="pro-hero">
+        <div className="pro-globe" aria-hidden="true"><CobeBackground /></div>
         <span className="pro-hero__icon">{Icon.star}</span>
         <h1 className="pro-title">{t('proName')}</h1>
         <p className="page-sub">{t('proTagline')}</p>

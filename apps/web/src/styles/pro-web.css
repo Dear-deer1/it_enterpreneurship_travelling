@@ -12,3 +12,8 @@
 .page:not(.page--transparent) .footer-actions--sticky { background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.95) 28%); bottom: -24px; }
 .page:not(.page--transparent) .seg { background: var(--bg-light); border-color: transparent; box-shadow: none; }
 .page:not(.page--transparent) .seg button:not([aria-pressed='true']) { color: var(--text-secondary-on-light); }
+
+/* The panel is light, so the globe sits on its own dark card with light text. */
+.page:not(.page--transparent) .pro-globe { background: #0a0a0a; inset: -110px -20px -10px; border-radius: 0 0 28px 28px; -webkit-mask-image: none; mask-image: none; }
+.page:not(.page--transparent) .pro-hero .pro-title, .page:not(.page--transparent) .pro-hero .page-sub { color: #fff; }
+.page:not(.page--transparent) .pro-hero .page-sub { color: #cfc8dc; }

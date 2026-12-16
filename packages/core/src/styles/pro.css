@@ -1,7 +1,7 @@
 /* MeetMates Pro: paywall, checkout, subscription. Dark by default (mobile); the web app lights the panel by overriding the --pro-* variables. */
 .page { --pro-surface: rgba(255,255,255,.1); --pro-border: rgba(255,255,255,.18); --pro-text-2: var(--text-secondary-on-dark); --pro-strong: var(--accent-lime); --pro-on-strong: var(--text-primary-on-light); }
 
-.pro-hero { display: grid; justify-items: center; text-align: center; gap: 6px; margin: 4px 0 18px; }
+.pro-hero { position: relative; isolation: isolate; padding: 18px 0 6px; display: grid; justify-items: center; text-align: center; gap: 6px; margin: 4px 0 18px; }
 .pro-hero__icon { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--pro-strong); color: var(--pro-on-strong); box-shadow: 0 0 0 8px rgba(196,255,15,.16); }
 .pro-hero__icon svg { width: 34px; height: 34px; }
 .pro-hero__icon--ok { background: var(--status-online); }
@@ -57,3 +57,10 @@
 .is-locked { position: relative; opacity: .55; }
 label.is-locked { display: block; }
 .lock-cover { position: absolute; inset: 0; cursor: pointer; background: transparent; }
+
+/* 3D globe behind the paywall title. Drag it to rotate. */
+.pro-globe { position: absolute; inset: -70px -20px -10px; z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 28%, #000 62%, transparent 100%); }
+.pro-globe::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0) 55%, rgba(10,10,10,.6) 100%); }
+.pro-globe .globe-cobe { top: 54%; width: min(120%, 440px); opacity: .85; pointer-events: auto; }
+.pro-hero > :not(.pro-globe) { position: relative; z-index: 1; }
+.pro-hero { z-index: 0; } .topbar { position: relative; z-index: 2; }
